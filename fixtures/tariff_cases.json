@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cafe",
+    "title": "Café in a brick shop lot",
+    "answers": {
+      "business_type": "cafe",
+      "location": "shop_lot",
+      "construction": "brick",
+      "building_age_years": 5,
+      "cooking": "no_fryer",
+      "safety_equipment": [
+        "extinguisher",
+        "fire_alarm"
+      ],
+      "staff_count": 4,
+      "annual_revenue": 250000,
+      "sum_insured": 80000,
+      "claims_last_3_years": 0
+    }
+  },
+  {
+    "id": "bakery",
+    "title": "Bakery with a deep fryer",
+    "answers": {
+      "business_type": "bakery",
+      "location": "standalone",
+      "construction": "mixed",
+      "building_age_years": 35,
+      "cooking": "deep_fryer",
+      "safety_equipment": [
+        "extinguisher",
+        "hood_suppression"
+      ],
+      "staff_count": 8,
+      "annual_revenue": 600000,
+      "sum_insured": 200000,
+      "claims_last_3_years": 1
+    }
+  },
+  {
+    "id": "restaurant",
+    "title": "Restaurant C · Timber shop lot",
+    "answers": {
+      "business_type": "restaurant",
+      "location": "shop_lot",
+      "construction": "timber",
+      "building_age_years": 35,
+      "cooking": "deep_fryer",
+      "safety_equipment": [
+        "extinguisher"
+      ],
+      "staff_count": 20,
+      "annual_revenue": 1500000,
+      "sum_insured": 500000,
+      "claims_last_3_years": 0
+    }
+  },
+  {
+    "id": "manual",
+    "title": "Restaurant · RM10m of equipment and stock",
+    "answers": {
+      "business_type": "restaurant",
+      "location": "shop_lot",
+      "construction": "timber",
+      "building_age_years": 31,
+      "cooking": "deep_fryer",
+      "safety_equipment": [],
+      "staff_count": 30,
+      "annual_revenue": 3000000,
+      "sum_insured": 10000000,
+      "claims_last_3_years": 2
+    }
+  }
+]

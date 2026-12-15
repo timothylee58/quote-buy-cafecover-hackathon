@@ -1,0 +1,10 @@
+# OPTIONAL. Only needed for the free-text form-fill in app/llm.py, which is
+# scaffolded but deliberately not wired into pricing or referral.
+#
+# Left out of requirements.txt on purpose: google-genai pulls in the Google
+# auth stack, which roughly triples install time and is the kind of thing that
+# fails on a conference network. The product does not need it.
+#
+#   pip install -r requirements-ai.txt
+anthropic==0.42.0
+google-genai==3.9.0

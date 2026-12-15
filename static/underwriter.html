@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Underwriting overview | Café Cover</title>
+  <link rel="icon" href="../static/landing/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../static/landing/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/dashboard/workspace.css">
+  <link rel="stylesheet" href="../static/dashboard/case.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="sync" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/></symbol>
+  </svg>
+  <a href="#list-title" class="skip">Skip to applications</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="../static/landing/mark.svg" alt="" width="36" height="36">Café Cover</a>
+      <nav aria-label="Underwriting">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#decisions">Decisions</a>
+        <button type="button" id="guide-button" aria-haspopup="dialog">Rate guide</button>
+      </nav>
+      <a class="customer" href="/">Customer view
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <div class="role">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c0-4 3.1-6 7.5-6s7.5 2 7.5 6"/></svg>
+        <span>Underwriter<small>Demo workspace</small></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary" aria-labelledby="overview-title">
+      <div>
+        <h1 id="overview-title">Underwriting overview</h1>
+        <dl id="totals">
+          <div><dt>Applications</dt><dd id="count-all">–</dd></div>
+          <div class="metric"><dt>Needs review</dt><dd id="count-pending">–</dd></div>
+          <div class="middle"><dt>Auto-quoted</dt><dd id="count-auto">–</dd></div>
+          <div class="metric"><dt>Decided</dt><dd id="count-done">–</dd></div>
+        </dl>
+      </div>
+      <img src="../static/dashboard/espresso.webp" width="920" height="400" alt="">
+    </section>
+
+    <section aria-labelledby="list-title" id="queue">
+      <div class="tools">
+        <div class="list-heading">
+          <h2 id="list-title" tabindex="-1">Applications</h2>
+          <button id="refresh" type="button" aria-label="Refresh applications" title="Refresh applications">
+            <svg aria-hidden="true"><use href="#sync"/></svg>
+          </button>
+        </div>
+        <div class="controls">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="search" type="search" placeholder="Search ID or building" aria-label="Search by application ID or building" autocomplete="off">
+          </label>
+          <label class="select">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>
+            <select id="status" aria-label="Filter by status"></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+          <label class="select">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4"/></svg>
+            <select id="sort" aria-label="Sort applications">
+              <option value="queue">Review first</option>
+              <option value="desc">Newest first</option>
+              <option value="asc">Oldest first</option>
+            </select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+        </div>
+      </div>
+      <p id="problem" role="alert" hidden></p>
+      <p id="feedback" class="visually-hidden" role="status"></p>
+      <div id="records" aria-busy="true">
+        <div class="message">Loading applications…</div>
+      </div>
+      <div class="bottom" hidden>
+        <span id="range"></span>
+        <div class="pages">
+          <button type="button" id="prev" aria-label="Previous page"><svg aria-hidden="true"><use href="#back"/></svg></button>
+          <span id="page"></span>
+          <button type="button" id="next" aria-label="Next page"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <span>Demo only. All premiums and purchases are simulated.</span>
+      <span id="updated"></span>
+    </footer>
+  </main>
+  <dialog id="case" aria-labelledby="case-title"></dialog>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-heading">
+      <h2 id="guide-title">Rate guide</h2>
+      <button type="button" aria-label="Close rate guide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </div>
+    <div id="rates"></div>
+  </dialog>
+  <script src="../static/dashboard/helpers.js"></script>
+  <script src="../static/dashboard/tariff.js"></script>
+  <script src="../static/dashboard/case.js"></script>
+  <script src="../static/dashboard/workspace.js"></script>
+</body>
+</html>

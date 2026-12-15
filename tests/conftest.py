@@ -1,0 +1,49 @@
+"""Every test gets a throwaway database and the stub model.
+
+`DB_PATH` is read at import time in `app.db`, so it has to be set before the
+module is imported — hence the environment variable here rather than a fixture
+that patches it afterwards.
+"""
+
+import os
+import tempfile
+from pathlib import Path
+
+import pytest
+
+_TMP = Path(tempfile.mkdtemp(prefix="triage-tests-"))
+os.environ["DB_PATH"] = str(_TMP / "test.db")
+
+# Importing the app loads .env. Not here: a developer with a real key in that
+# file would otherwise run the whole suite against a live provider without
+# meaning to. Found exactly that way - the suite went from 2s to 42s.
+os.environ["APP_SKIP_DOTENV"] = "1"
+
+# No test may reach a real provider. Clearing every key means the suite runs
+# the stub, costs nothing, needs no network, and gives the same result on a
+# machine that happens to have a key exported.
+for _var in ("SMTP_HOST", "TWILIO_ACCOUNT_SID", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "LLM_PROVIDER", "LLM_MODEL",
+             "LLM_FALLBACK_MODELS", "LLM_TIMEOUT_SECONDS"):
+    os.environ.pop(_var, None)
+
+
+@pytest.fixture(autouse=True)
+def fresh_db():
+    """A clean database per test, so no test can depend on another's rows."""
+    from app import db
+
+    path = Path(db.DB_PATH)
+    if path.exists():
+        path.unlink()
+    db.init_db()
+    yield
+
+
+@pytest.fixture
+def client():
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    with TestClient(app) as c:
+        yield c

@@ -1,0 +1,77 @@
+# CI that works with any stack: each job switches on only when matching project files exist.
+# Node: any package.json in the repo root, frontend/, backend/ or app/
+# Python: requirements.txt or pyproject.toml in the same places
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      node_dirs: ${{ steps.d.outputs.node_dirs }}
+      python_dirs: ${{ steps.d.outputs.python_dirs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          node=(); py=()
+          for dir in . frontend backend app; do
+            [ -f "$dir/package.json" ] && node+=("\"$dir\"")
+            { [ -f "$dir/requirements.txt" ] || [ -f "$dir/pyproject.toml" ]; } && py+=("\"$dir\"")
+          done
+          echo "node_dirs=[$(IFS=,; echo "${node[*]}")]" >> "$GITHUB_OUTPUT"
+          echo "python_dirs=[$(IFS=,; echo "${py[*]}")]" >> "$GITHUB_OUTPUT"
+
+  node:
+    needs: detect
+    if: needs.detect.outputs.node_dirs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJSON(needs.detect.outputs.node_dirs) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run lint --if-present
+      - run: npm test --if-present
+      - run: npm run build --if-present
+      - run: npm audit --audit-level=high --omit=dev || true
+
+  python:
+    needs: detect
+    if: needs.detect.outputs.python_dirs != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJSON(needs.detect.outputs.python_dirs) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f pyproject.toml ]; then pip install -e ".[dev]" || pip install -e .; fi
+          pip install ruff pytest pip-audit
+      - run: ruff check .
+      - run: pytest -q || [ $? -eq 5 ]  # exit code 5 = no tests collected yet
+      - run: pip-audit || true

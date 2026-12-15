@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Palette and type scale. A style reference only - this is Café Cover, an
+   invented product. No real insurer's name, logo or wordmark appears anywhere. */
+@theme {
+  --color-forest-ink: #163300;
+  --color-lime-voltage: #9fe870;
+  --color-spruce: #054d28;
+  --color-linen-mist: #e2f6d5;
+  --color-alarm-red: #cb272f;
+  --color-charcoal: #454745;
+  --color-obsidian: #0e0f0c;
+  --color-pebble: #868685;
+  --color-slate: #6a6c6a;
+  --color-fog: #e8ebe6;
+  --color-paper: #ffffff;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 10px;
+  --radius-large: 28px;
+}
+
+html { font-family: var(--font-sans); }
+/* Fog behind, Paper on the cards. Without this the white card is
+   invisible on a white page and the layout reads as a flat form. */
+body { background: var(--color-fog); color: var(--color-charcoal); }
+
+/* Display type: Inter 900, tracked tight. The reference calls for a heavier
+   display face; 900 with -0.03em is its documented substitute. */
+.display {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  color: var(--color-obsidian);
+}
+
+/* Pills are the default shape language: buttons, tags, nav segments. */
+.pill { border-radius: 9999px; }
+
+.btn {
+  border-radius: 9999px;
+  /* A pill that wraps becomes a circle. Keep the label on one line. */
+  white-space: nowrap;
+  padding: 11px 24px;
+  font-weight: 500;
+  font-size: 16px;
+  transition: filter .15s ease, background-color .15s ease;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.btn-primary { background: var(--color-lime-voltage); color: var(--color-forest-ink); }
+.btn-primary:hover:not(:disabled) { filter: brightness(.95); }
+
+.btn-outline {
+  background: var(--color-paper);
+  color: var(--color-forest-ink);
+  border: 1px solid var(--color-forest-ink);
+}
+.btn-outline:hover:not(:disabled) { background: var(--color-linen-mist); }
+
+.field {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-pebble);
+  padding: 12px 16px;
+  font-size: 16px;
+  width: 100%;
+  background: var(--color-paper);
+}
+.field:focus { outline: none; border-color: var(--color-forest-ink); }
+
+.tag {
+  border-radius: 9999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Ported from the Node implementation, which had this and we did not. Keyboard
+   users get a visible ring on every control; the mouse path is unchanged. */
+:focus-visible {
+  outline: 3px solid var(--color-forest-ink);
+  outline-offset: 2px;
+}
+
+/* A disabled control must look disabled, not merely refuse to work. */
+button:disabled {
+  background: var(--color-fog);
+  color: #9a9c99;
+  cursor: not-allowed;
+}

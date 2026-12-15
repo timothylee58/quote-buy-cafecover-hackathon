@@ -1,0 +1,48 @@
+{
+  "ruleVersion": "v2026-12-15.1",
+  "note": "Fictional demo rates. Shared by pytest (tests/), node:test (test/) and the demo picker on the customer page.",
+  "cases": [
+    {
+      "id": "concrete-fryer-3-staff",
+      "title": "Concrete, 3 staff, fryer, RM400k",
+      "answers": { "buildingType": "concrete", "staffCount": 3, "hasFryer": true, "annualRevenue": 400000 },
+      "expect": { "outcome": "quoted", "premium": 720, "breakdown": ["BASE", "FRYER"] }
+    },
+    {
+      "id": "wood-fryer-3-staff",
+      "title": "Same, but wood instead of concrete",
+      "answers": { "buildingType": "wood", "staffCount": 3, "hasFryer": true, "annualRevenue": 400000 },
+      "expect": { "outcome": "referred", "rules": ["WOOD_FRYER"] }
+    },
+    {
+      "id": "concrete-5-staff",
+      "title": "Concrete, 5 staff, no fryer, RM400k",
+      "answers": { "buildingType": "concrete", "staffCount": 5, "hasFryer": false, "annualRevenue": 400000 },
+      "expect": { "outcome": "quoted", "premium": 600, "breakdown": ["BASE"] }
+    },
+    {
+      "id": "concrete-6-staff",
+      "title": "Concrete, 6 staff, no fryer, RM400k",
+      "answers": { "buildingType": "concrete", "staffCount": 6, "hasFryer": false, "annualRevenue": 400000 },
+      "expect": { "outcome": "quoted", "premium": 680, "breakdown": ["BASE", "STAFF_6_PLUS"] }
+    },
+    {
+      "id": "revenue-at-1m",
+      "title": "Concrete, 3 staff, no fryer, RM1,000,000",
+      "answers": { "buildingType": "concrete", "staffCount": 3, "hasFryer": false, "annualRevenue": 1000000 },
+      "expect": { "outcome": "quoted", "premium": 600, "breakdown": ["BASE"] }
+    },
+    {
+      "id": "revenue-above-1m",
+      "title": "Concrete, 3 staff, no fryer, RM1,000,001",
+      "answers": { "buildingType": "concrete", "staffCount": 3, "hasFryer": false, "annualRevenue": 1000001 },
+      "expect": { "outcome": "referred", "rules": ["REVENUE_ABOVE_1M"] }
+    },
+    {
+      "id": "fryer-omitted",
+      "title": "Wood, fryer question left unanswered",
+      "answers": { "buildingType": "wood", "staffCount": 3, "annualRevenue": 400000 },
+      "expect": { "outcome": "error", "errorContains": "Deep fryer" }
+    }
+  ]
+}

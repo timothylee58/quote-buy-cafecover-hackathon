@@ -1,0 +1,187 @@
+#case {
+  --pad: clamp(18px, 5vw, 32px);
+  width: min(100%, 520px);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.45 "DM Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+#case::backdrop { background: rgb(15 35 25 / 32%); }
+#case [hidden] { display: none; }
+#case .case-bar, #case .case-meta, #case h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#case .case-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  padding: 12px var(--pad);
+  justify-content: space-between;
+}
+#case h2 { font-size: clamp(21px, 4vw, 26px); line-height: 1.15; letter-spacing: -.035em; }
+#case .case-content { padding: 8px var(--pad) 28px; }
+#case button {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border: 0;
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+}
+#case button:hover { background: var(--ink); color: var(--paper); }
+#case button:disabled { cursor: wait; background: var(--mist); color: var(--muted); }
+#case .case-bar button {
+  background: transparent;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0 -8px 0 0;
+  flex-shrink: 0;
+}
+#case .case-bar button:hover { background: var(--mist); color: var(--ink); }
+#case .case-meta { flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+#case .case-meta strong { color: var(--ink); }
+#case .case-facts dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.45fr;
+  gap: 4px 12px;
+  margin: 20px 0;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+}
+#case .case-facts dt { font-size: 14px; grid-row: 1; }
+#case dt { color: var(--muted); }
+#case dd { margin: 0; font-weight: 650; text-transform: capitalize; }
+#case .case-reasons, #case .case-notice {
+  padding: 14px 16px;
+  background: var(--mist);
+  border-radius: 10px;
+}
+#case .case-notice { margin-bottom: 16px; font-weight: 650; }
+#case h3, #case legend { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+#case h3 { flex-wrap: wrap; margin: 20px 0 8px; }
+#case h3 small { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+#case .case-reasons h3 { font-size: 15px; margin: 0 0 4px; }
+#case .case-reasons p + p { margin-top: 8px; }
+#case .case-rates {
+  display: grid;
+  grid-template-columns: 1fr minmax(30%, auto);
+  gap: 4px 0;
+  margin: 0;
+}
+#case .case-rates dd { text-align: right; }
+#case .case-rates :is(dt, dd):last-of-type {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  margin-top: 6px;
+  color: var(--ink);
+  font-weight: 700;
+}
+#case form { margin-top: 20px; }
+#case fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+#case legend { padding: 0; margin-bottom: 8px; }
+#case .case-options {
+  display: flex;
+  gap: 6px;
+}
+#case label { display: block; font-size: 14px; font-weight: 600; margin-top: 14px; }
+#case .case-options label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  flex: 1;
+  border: 1px solid #788e7b;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 44px;
+}
+#case .case-options input { position: absolute; opacity: 0; }
+#case .case-options label:hover { background: var(--mist); }
+#case .case-options label:has(:checked) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+#case .case-options label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+#case textarea, #case input[type=number], #case select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #788e7b;
+  border-radius: 10px;
+  background: var(--paper);
+  resize: vertical;
+  font: 400 16px/1.4 "DM Sans", system-ui, sans-serif;
+}
+#case textarea::placeholder { color: var(--muted); }
+#case button[type=submit] { width: 100%; }
+#case .case-error:not(:empty) { color: #992421; margin-top: 12px; }
+#case details { margin-top: 18px; border-top: 1px solid var(--line); }
+#case summary { cursor: pointer; font-weight: 650; padding-block: 14px; }
+#case summary:hover { text-decoration: underline; }
+#case ol { list-style: none; margin: 0; padding: 0; }
+#case li { margin-bottom: 14px; }
+#case li span, #case .case-version { display: block; color: var(--muted); font-size: 14px; }
+#case li p, #case .case-note { white-space: pre-wrap; }
+@media (max-width: 460px) {
+  #case .case-facts dl { grid-template-columns: 1fr 1fr; }
+  #case .case-facts dt:nth-of-type(n+3) { grid-row: 3; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #case[open] { animation: case-enter 185ms cubic-bezier(.23, 1, .32, 1); }
+  #case button { transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
+  #case button:active { transform: scale(.98); }
+}
+@keyframes case-enter {
+  from { transform: translateX(24px); opacity: 0; }
+}
+
+#case .case-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+}
+#case .case-answers dd { text-transform: none; font-weight: 600; text-align: right; }
+#case .tariff-review .case-options { display: grid; grid-template-columns: 1fr 1fr; }
+#case .tariff-review .case-options label { padding: 10px; text-align: center; }
+#case .conditions label {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 44px;
+}
+#case .conditions input { accent-color: var(--ink); flex-shrink: 0; width: 18px; height: 18px; }
+#case .case-range { padding: 12px 16px; border-radius: 10px; background: var(--mist); margin-top: 12px; }
+#case .case-rates { margin-block: 14px; column-gap: 12px; }
+#case .offer-preview:empty { display: none; }
+#case .offer-preview { margin-top: 16px; border-block: 1px solid var(--line); }
+#case .case-facts small { margin: -4px 0 16px; }
+#case select { color: var(--ink); }
+#case :is(button, input, textarea, select, summary) { scroll-margin-top: 86px; }
+
+.review-help { background:#edf5eb; color:#173521; padding:18px; border-radius:14px; margin:20px 0; overflow-wrap:anywhere }
+.review-help p { margin:8px 0 12px; line-height:1.5 }
+.review-help button { color:inherit; border:1px solid; padding:10px 16px; border-radius:24px; background:white; cursor:pointer }

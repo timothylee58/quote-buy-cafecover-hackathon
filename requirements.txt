@@ -1,0 +1,7 @@
+# Everything the app needs to run and be tested. Nothing here talks to a model:
+# the quote path is rules only, so a judge can set this up without an API key
+# and without waiting on a large dependency tree.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pytest==8.3.4
+httpx==0.28.1
